@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crm_frontend_standalone
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      - BACKEND_URL=http://host.docker.internal:8095
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
